@@ -7,6 +7,9 @@ design_key: [bitwidth, tech_type, period, io_delay, ii, dep_period_ratio, dep_io
 # could replace one another are compared
 kernel_key: [bitwidth, field, q_type, rc_type, padd_rcb_form]
 
+# The curve coefficient ports, fixed or ports by coef_type
+coef_ports: [b3]
+
 # Kernel specific Catapult state scripts
 states:
   compile: |

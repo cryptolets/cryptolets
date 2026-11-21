@@ -59,7 +59,7 @@ def gen_kernel_top(design, kernel, combinational=False, out_dir=None):
 
     ports, args = [], []
     for param in kernel.impl_spec["run_params"]:
-        if is_fixed(param["name"], design.design):
+        if is_fixed(param["name"], design.design, kernel.config.coef_ports):
             member = fixed_member(param["name"], design.design)
             args.append(f"FIELD::{member.upper()}::VALUE()")
             continue

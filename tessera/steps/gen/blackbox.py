@@ -91,7 +91,8 @@ def gen_blackbox_headers(design, run_inst):
 
             # A fixed port is baked into the RTL, so it is not one of its ports
             run_params = child_kernel.impl_spec["run_params"]
-            rtl_params = [p for p in run_params if not is_fixed(p["name"], child_design.design)]
+            rtl_params = [p for p in run_params if not is_fixed(p["name"], child_design.design,
+                                                                  child_kernel.config.coef_ports)]
 
             designs_tmpl_ctx.append({
                 "module": child_design.blackbox_module,

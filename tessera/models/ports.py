@@ -4,13 +4,10 @@ baked into the hardware, read from the field struct.
 """
 
 
-# One coef_type sets all curve coefficients. A formula that does not read one
-# leaves that port unconnected.
-COEF_PORTS = ("a", "d", "k", "b3")
-
-
-def is_fixed(port, design):
-    if port in COEF_PORTS:
+def is_fixed(port, design, coef_ports=()):
+    # One coef_type sets all the curve coefficients a kernel declares. A
+    # formula that does not read one leaves that port unconnected.
+    if port in coef_ports:
         return design.get("coef_type") != "var_coef"
     return design.get(f"{port}_type") == f"fixed_{port}"
 

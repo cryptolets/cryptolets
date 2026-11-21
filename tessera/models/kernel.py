@@ -6,6 +6,7 @@ from pydantic import BaseModel, model_validator
 
 from tessera.const import BUILD_DIR, KERNELS_DIR
 from tessera.models.common import load_and_validate_yaml
+from tessera.models.ports import FIXED_VALUE
 from tessera.parser.cpp import parse_header
 
 
@@ -18,7 +19,15 @@ class KernelConfig(BaseModel):
     fields: list[str] = [] # Fields the impl names directly, beyond the design's own
     structs: dict[str, dict] = {} # Structs the kernel defines itself
     force_combinational: bool = False # Skip the latency check, build as one combinational block
+    coef_ports: list[str] = [] # Ports that are curve coefficients, fixed or ports by coef_type
 
+
+    @model_validator(mode="after")
+    def _coef_ports_have_a_fixed_value(self):
+        unknown = set(self.coef_ports) - (set(FIXED_VALUE) - {"q", "rc"})
+        if unknown:
+            raise ValueError(f"coef_ports: no fixed value for {', '.join(sorted(unknown))}")
+        return self
 
     @model_validator(mode="after")
     def _kernel_key_is_part_of_the_design(self):
