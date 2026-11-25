@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tessera"
+version = "0.1.0"
+description = "A framework for cryptographic hardware kernels"
+readme = "README.md"
+requires-python = ">=3.9"
+# The lowest tested versions. requirements.txt pins the exact set the flow was tested with.
+dependencies = [
+    "click>=8.1.8",
+    "Jinja2>=3.1.4",
+    "pydantic>=2.13.4",
+    "PyYAML>=6.0.3",
+    "sympy>=1.14.0",
+    "tree-sitter>=0.23.2,<0.24",
+    "tree-sitter-cpp>=0.23.4,<0.24",
+    "tree-sitter-verilog>=1.0.3",
+    "simpleeval>=1.0.7",
+    "pyelftools>=0.32",
+]
+
+[project.scripts]
+tessera = "tessera.__main__:main"
+
+[tool.setuptools.packages.find]
+# reference holds the Python models of the arithmetic that the flow imports
+include = ["tessera*", "reference*"]
