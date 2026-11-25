@@ -19,6 +19,7 @@ class Design:
         self.build_dir = None
         self.blackbox_module = None # what a parent calls this design's RTL module
         self.uses_blackboxes = False
+        self.pinned = False # a built design a sweep pins as a child, never rebuilt
 
     def attach(self, kernel):
         self.kernel = kernel

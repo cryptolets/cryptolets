@@ -8,6 +8,7 @@ from tessera.const import HW_CONSTRAINTS_PARAMS
 from tessera.models.design import Design, PARAMS_MAPPED_TO_STRUCT
 from tessera.models.kernel import Kernel
 from tessera.parser.cpp import live_instances
+from tessera.package import load_built
 
 
 def resolve_kernels(kernels, kernel_name, blackbox):
@@ -77,9 +78,27 @@ def child_design(parent, params, child_kernel, below=()):
     return child
 
 
+def pinned_child(parent, child_kernel, ref, params):
+    """
+    The built design a sweep pins as the child, if it computes what the parent
+    instantiates and uses its cell library. Its timing and II may differ.
+    """
+    child = load_built(child_kernel, ref)
+    want = {**params, "tech_type": parent.design["tech_type"]}
+    wrong = {k: (v, child.design.get(k)) for k, v in want.items() if child.design.get(k) != v}
+    if wrong:
+        details = ", ".join(f"{k} wants {want}, has {has}" for k, (want, has) in wrong.items())
+        raise Exception(f"pinned {child_kernel.name} {ref} does not match the parent: {details}")
+    child.pinned = True
+    return child
+
+
 def resolve_designs(parent_kernel, parent_designs, kernels, kernel_designs, graph):
     "Add the child designs each parent design instantiates, deduplicated"
     for parent in parent_designs.values():
+        # A pinned design is already built, so its own children are not needed
+        if parent.pinned:
+            continue
         instances = live_instances(parent, parent_kernel)
 
         for child_name in parent_kernel.blackbox:
@@ -91,7 +110,9 @@ def resolve_designs(parent_kernel, parent_designs, kernels, kernel_designs, grap
             child_kernel = kernels[child_name]
             below = descendants(graph, child_name)
             for params in instances[child_name]:
-                child = child_design(parent, params, child_kernel, below)
+                ref = parent.design.get(f"deps.{child_name}.use")
+                child = pinned_child(parent, child_kernel, ref, params) if ref else \
+                    child_design(parent, params, child_kernel, below)
                 key = child.get_hash(child_kernel.config.design_key)
                 child = kernel_designs[child_name].setdefault(key, child)
                 parent.deps.setdefault(child_name, {})[key] = child

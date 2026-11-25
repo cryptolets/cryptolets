@@ -2,8 +2,8 @@
 Pydantic models for sweep files.
 """
 import logging
-from typing import Literal, Optional, get_args
-from pydantic import BaseModel, model_validator
+from typing import Literal, Optional, Union, get_args
+from pydantic import BaseModel, model_validator, ConfigDict
 
 from tessera.const import ARB_FIELD, KERNELS_DIR
 from tessera.models.common import (load_and_validate_yaml, load_catapult_directives,
@@ -11,7 +11,9 @@ from tessera.models.common import (load_and_validate_yaml, load_catapult_directi
 from tessera.models.config import RunConfig
 
 # The settings deps can give one child kernel, in ns
-DEP_SETTINGS = {"period", "io_delay"}
+# use pins a built design (its hash or archive) as the child, so the parent
+# does not derive one from its own settings
+DEP_SETTINGS = {"period", "io_delay", "use"}
 
 
 def _check_kernel(block, kernel):
@@ -35,6 +37,9 @@ def _check_directive_value(key, value, spec):
 
 
 class Sweep(BaseModel):
+    # A misplaced or misspelled key would otherwise be dropped without a word
+    model_config = ConfigDict(extra="forbid")
+
     bitwidth: list[int]
     tech_type: list[str]
     period: list[float]
@@ -54,8 +59,9 @@ class Sweep(BaseModel):
     io_delay: Optional[list[float]] = None
 
     # Exact timing for one blackboxed child kernel, in ns, in place of the
-    # ratios above, e.g. {l0_int_cmul: {period: [0.8], io_delay: [0.32]}}
-    deps: Optional[dict[str, dict[str, list[float]]]] = None
+    # ratios above, e.g. {l0_int_cmul: {period: [0.8], io_delay: [0.32]}},
+    # or a pinned built design, e.g. {l0_int_cmul: {use: ["<hash>"]}}
+    deps: Optional[dict[str, dict[str, list[Union[str, float]]]]] = None
 
     # Catapult directives for one kernel, e.g. {l1_mod_mul: {CLOCK_OVERHEAD: [0]}}.
     # Allowed names and values are in tessera/tcl/catapult/directives.yaml
@@ -140,6 +146,13 @@ class Sweep(BaseModel):
             if unknown:
                 raise ValueError(f"deps.{kernel}: unknown {', '.join(sorted(unknown))}, "
                                  f"pick from: {', '.join(sorted(DEP_SETTINGS))}")
+            if not all(isinstance(v, str) for v in settings.get("use", [])):
+                raise ValueError(f"deps.{kernel}.use: quote each hash or path, so YAML keeps it text")
+            if not all(isinstance(v, float) for k in ("period", "io_delay") for v in settings.get(k, [])):
+                raise ValueError(f"deps.{kernel}: period and io_delay are numbers in ns")
+            if "use" in settings and set(settings) & {"period", "io_delay"}:
+                raise ValueError(f"deps.{kernel}: a pinned design keeps its own timing, "
+                                 f"so use cannot go with period or io_delay")
         return self
 
     @model_validator(mode="after")
@@ -165,6 +178,9 @@ class Sweep(BaseModel):
         return self
 
 class SweepFlags(BaseModel):
+    # A misplaced or misspelled key would otherwise be dropped without a word
+    model_config = ConfigDict(extra="forbid")
+
     # Selects which designs go through logic synthesis
     syn_sel: Literal["all", "pareto", "small_fast"]
 
@@ -192,6 +208,9 @@ class SweepFlags(BaseModel):
 
 
 class SweepConfig(BaseModel):
+    # A misplaced or misspelled key would otherwise be dropped without a word
+    model_config = ConfigDict(extra="forbid")
+
     sweep: Sweep
     flags: SweepFlags
 

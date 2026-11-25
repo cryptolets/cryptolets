@@ -9,6 +9,7 @@ from tessera import analyze, core
 from tessera.const import BUILD_DIR, RUN_CONFIG_FILE, RUNS_DIR
 from tessera.steps import STAGES
 from tessera import scaffold
+from tessera import package
 
 # Use defaults from config.yaml
 run_conf = yaml.safe_load(Path(RUN_CONFIG_FILE).read_text())
@@ -86,6 +87,23 @@ def analyze_cmd(kernel, where, csv, all_columns, build):
 @click.option('--force', '-f', is_flag=True, help='Overwrite existing kernel.')
 def new(kernel, level, force):
     scaffold.new(kernel, level, force)
+
+@app.command("pack")
+@click.argument('kernel')
+@click.argument('design_hash')
+@click.option('--out', '-o', default=".", type=click.Path(), help='Folder for the archive.')
+@click.option('--rtl-only', is_flag=True, help='Leave out the DC netlist, for a small archive.')
+def pack_cmd(kernel, design_hash, out, rtl_only):
+    "Write one archive of a built design: its package and design.yaml"
+    click.echo(package.pack(kernel, design_hash, out, rtl_only))
+
+
+@app.command("unpack")
+@click.argument('archive', type=click.Path(exists=True))
+def unpack_cmd(archive):
+    "Install an archive as a finished build that parents reuse"
+    click.echo(package.unpack(archive))
+
 
 def main():
     app()
