@@ -43,6 +43,31 @@ bls12_381:
     bitwidth: 255
     q: "73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001"
 
+# Pasta cycle: each curve's scalar field is the other's base field
+pallas:
+  desc: "https://github.com/zcash/pasta_curves/blob/main/README.md"
+  form: Weierstrass
+  a: "0"
+  b: "5"
+  base:
+    bitwidth: 255
+    q: "40000000000000000000000000000000224698fc094cf91b992d30ed00000001"
+  scalar:
+    bitwidth: 255
+    q: "40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001"
+
+vesta:
+  desc: "https://github.com/zcash/pasta_curves/blob/main/README.md"
+  form: Weierstrass
+  a: "0"
+  b: "5"
+  base:
+    bitwidth: 255
+    q: "40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001"
+  scalar:
+    bitwidth: 255
+    q: "40000000000000000000000000000000224698fc094cf91b992d30ed00000001"
+
 mnt4753:
   desc: "https://docs.rs/ark-mnt4-753/latest/ark_mnt4_753/"
   form: Weierstrass
