@@ -1,0 +1,27 @@
+# DRAFT: replace each <...> placeholder before release
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "<Title>"
+abstract: "<Abstract>"
+authors:
+  - family-names: "<Last>"
+    given-names: "<First>"
+    affiliation: "<Affiliation>"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+type: software
+license: "<License>"
+repository-code: "<URL>"
+version: "<version>"
+date-released: "<YYYY-MM-DD>"
+keywords:
+  - "<keyword>"
+preferred-citation:
+  type: software
+  title: "<Title>"
+  authors:
+    - family-names: "<Last>"
+      given-names: "<First>"
+      affiliation: "<Affiliation>"
+  url: "<URL>"
+  year: "<year>"
+  version: "<version>"
