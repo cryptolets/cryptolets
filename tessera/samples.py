@@ -1,7 +1,7 @@
 "Generate samples for a kernel"
 import csv
 import random
-import importlib
+import importlib.util
 from pathlib import Path
 
 from tessera.const import GOLDENS_PATH, SAMPLES_PATH
@@ -30,11 +30,12 @@ def write_csvs(samples, goldens, design_build_dir):
 
 def write_test_samples(design, kernel, run_inst):
     "Calls the gen_samples module for the given kernel"
-    parts = kernel.path.parts
-    idx = parts.index("kernels")
-    module_name = ".".join(parts[idx:]) + ".gen_samples"
-
-    mod = importlib.import_module(module_name)
+    # Load by file path: the installed tessera command does not put the repo root,
+    # and so the kernels folder, on the import path
+    spec = importlib.util.spec_from_file_location(
+        f"{kernel.path.name}_gen_samples", kernel.path / "gen_samples.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
     mod.generate(design, run_inst.sweep_flags)
 
 
