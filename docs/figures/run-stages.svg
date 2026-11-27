@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450" role="img" aria-labelledby="title desc">
+<title id="title">Stages and tool groups</title>
+<desc id="desc">ASIC runs expose gen, cpp, hls, rtl, syn, gls and pwr. Siemens Catapult owns cpp, hls and rtl. FPGA synthesis uses AMD Vivado within Siemens Catapult when the range includes hls and syn. There is no standalone FPGA syn, gls or pwr step.</desc>
+<metadata>Sources: tessera/core.py; tessera/steps/__init__.py; tessera/steps/catapult/__init__.py</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#718399"/></marker></defs>
+<rect width="1120" height="100%" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40" y="40" font-size="26" fill="#18324f" font-weight="700" text-anchor="start">Stages and tool groups</text>
+<text x="40" y="75" font-size="18" fill="#52657b" font-weight="400" text-anchor="start">A CLI stage is a checkpoint. Several checkpoints share one tool execution group.</text>
+<text x="40" y="114" font-size="20" fill="#18324f" font-weight="700" text-anchor="start">ASIC</text>
+<path d="M 170 161 L 200 161" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 320 161 L 350 161" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 470 161 L 500 161" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 620 161 L 650 161" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 770 161 L 800 161" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 920 161 L 950 161" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="50" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="110.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">gen</text>
+<rect x="200" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="260.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">cpp</text>
+<rect x="350" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="410.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">hls</text>
+<rect x="500" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="560.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">rtl</text>
+<rect x="650" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="710.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">syn</text>
+<rect x="800" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="860.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">gls</text>
+<rect x="950" y="130" width="120" height="60" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="1010.0" y="162" font-size="21" fill="#245ecc" font-weight="700" text-anchor="middle">pwr</text>
+<rect x="195" y="204" width="435" height="65" rx="12" fill="#eef4ff" stroke="#245ecc" stroke-width="1.5"/>
+<text x="412" y="231" font-size="18" fill="#245ecc" font-weight="700" text-anchor="middle">Siemens Catapult flow</text>
+<text x="412" y="254" font-size="16" fill="#18324f" font-weight="400" text-anchor="middle">C++ / HLS / Siemens QuestaSim RTL</text>
+<text x="110" y="230" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">Tessera</text>
+<text x="710" y="230" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">Synopsys</text>
+<text x="710" y="254" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">DC</text>
+<text x="860" y="230" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">Siemens</text>
+<text x="860" y="254" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">QuestaSim</text>
+<text x="1010" y="230" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">Synopsys</text>
+<text x="1010" y="254" font-size="17" fill="#52657b" font-weight="400" text-anchor="middle">PrimePower</text>
+<text x="40" y="311" font-size="20" fill="#18324f" font-weight="700" text-anchor="start">FPGA</text>
+<path d="M 170 358 L 200 358" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 320 358 L 350 358" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 470 358 L 500 358" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="50" y="327" width="120" height="60" rx="12" fill="#edf8f3" stroke="#157b61" stroke-width="1.5"/>
+<text x="110.0" y="359" font-size="21" fill="#157b61" font-weight="700" text-anchor="middle">gen</text>
+<rect x="200" y="327" width="120" height="60" rx="12" fill="#edf8f3" stroke="#157b61" stroke-width="1.5"/>
+<text x="260.0" y="359" font-size="21" fill="#157b61" font-weight="700" text-anchor="middle">cpp</text>
+<rect x="350" y="327" width="120" height="60" rx="12" fill="#edf8f3" stroke="#157b61" stroke-width="1.5"/>
+<text x="410.0" y="359" font-size="21" fill="#157b61" font-weight="700" text-anchor="middle">hls</text>
+<rect x="500" y="327" width="120" height="60" rx="12" fill="#edf8f3" stroke="#157b61" stroke-width="1.5"/>
+<text x="560.0" y="359" font-size="21" fill="#157b61" font-weight="700" text-anchor="middle">rtl</text>
+<rect x="675" y="317" width="405" height="100" rx="12" fill="#edf8f3" stroke="#157b61" stroke-width="1.5"/>
+<text x="877" y="343" font-size="18" fill="#157b61" font-weight="700" text-anchor="middle">Request --to syn with hls included.</text>
+<text x="877" y="373" font-size="17" fill="#18324f" font-weight="400" text-anchor="middle">AMD Vivado runs within Siemens Catapult.</text>
+<text x="877" y="401" font-size="17" fill="#18324f" font-weight="400" text-anchor="middle">No standalone syn, gls, or pwr step.</text>
+<path d="M 410 387 L 410 415 L 645 415 L 645 367 L 675 367" fill="none" stroke="#718399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</g>
+</svg>

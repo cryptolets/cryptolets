@@ -1,4 +1,4 @@
-![Tessera](imgs/mosaic.jpg)
+![Tessera](docs/figures/mosaic.jpg)
 
 # Tessera: A Framework for Cryptographic Hardware Kernels
 
@@ -47,7 +47,7 @@ tessera run l1_mod_add -s sweeps/quick_start_l1_mod_add.yaml --to rtl
 
 For each width, Tessera verifies the C++ implementation, converts it to RTL through HLS, and verifies the RTL with the testbench. The terminal shows progress and a summary of completed steps.
 
-### Monitor and compare results
+### Monitor and analyze results
 
 Use `analyze` to see the available metrics (e.g. area, latency, and power) in one table. Each row describes a design, so you can compare results across the three widths:
 
@@ -85,7 +85,7 @@ Rerun the analysis to see the additional metrics:
 tessera analyze l1_mod_add
 ```
 
-See [Running](docs/running.md) for tool requirements and control over individual stages.
+See [Using Tessera](docs/usage.md) for tool requirements and control over individual stages.
 
 ## Use an example package
 
@@ -108,11 +108,11 @@ Start with **Concepts** for the terms used throughout the framework, or **Kernel
 |---|---|
 | Understand the framework | [Concepts](docs/concepts.md): kernels, designs, sweeps, and how they relate. |
 | Find a kernel | [Kernels](docs/kernels.md): current implementations, variants, and planned additions. |
-| Explore design choices | [Sweeps](docs/sweeps.md): select parameter combinations. [Running](docs/running.md): choose stages and repeat or continue work. |
+| Explore design choices | [Sweeps](docs/sweeps.md): select parameter combinations. [Using Tessera](docs/usage.md): choose stages and repeat or continue work. |
 | Compare results | [Analyze](docs/analyze.md): interpret area, timing, and power, then filter or export the results. |
 | Use generated hardware | [Packaging](docs/packaging.md): integrate RTL into your design or share it with another user. |
 | Add a hardware function | [Writing Kernels](docs/writing-kernels.md): create an implementation, testbench, and sweep. [Verification](docs/verification.md): understand the checks and investigate failures. |
-| Extend or contribute to Tessera | [Architecture](docs/architecture.md): component responsibilities and tool integration. [Contributing](CONTRIBUTING.md): development setup and checks for a change. |
+| Extend Tessera | [Architecture](docs/architecture.md): component responsibilities and tool integration. |
 
 ## Authors
 
@@ -124,4 +124,4 @@ Use the citation in [CITATION.md](CITATION.md) for research that uses Tessera.
 
 ## License
 
-The project license is undecided. [LICENSE](LICENSE) is a placeholder until the project selects one.
+The project license is undecided.
