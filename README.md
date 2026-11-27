@@ -107,7 +107,7 @@ Start with **Concepts** for the terms used throughout the framework, or **Kernel
 | Goal | Guides |
 |---|---|
 | Understand the framework | [Concepts](docs/concepts.md): kernels, designs, sweeps, and how they relate. |
-| Find a kernel | [Kernels](docs/kernels.md): available kernels, their status, and links to their individual guides. |
+| Find a kernel | [Kernels](docs/kernels.md): current implementations, variants, and planned additions. |
 | Explore design choices | [Sweeps](docs/sweeps.md): select parameter combinations. [Running](docs/running.md): choose stages and repeat or continue work. |
 | Compare results | [Analyze](docs/analyze.md): interpret area, timing, and power, then filter or export the results. |
 | Use generated hardware | [Packaging](docs/packaging.md): integrate RTL into your design or share it with another user. |
