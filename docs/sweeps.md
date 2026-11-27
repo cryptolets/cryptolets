@@ -74,10 +74,6 @@ variants:
 
 Each variant replaces the keys it names. Tessera crosses the remaining lists within that variant. The original example now produces two target designs. With the width-map change, it produces four.
 
-![Cartesian sweep and selected variant pairs](figures/sweep-variants.svg)
-
-*The original sweep requests all four cells. The variants request only the two highlighted pairs.*
-
 ## Configure child designs
 
 Separate child packages let multiple parents reuse the same RTL. The example selects a child with `flags.blackbox`. Other children remain inline within the parent build. See [Concepts](concepts.md#child-designs) for the distinction.
