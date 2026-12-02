@@ -1,0 +1,27 @@
+# Latency design of Pallas.
+sweep:
+  bitwidth: [255]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_nor]
+  dep_period_ratio: [0.9]
+  dep_io_ratio: [0.62]
+  base_mul_width: {255: [255]}
+  kar_base_mul_width: {255: [255]}
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  padd_rcb_form: [padd_rcb_alg7]
+  field: [pallas_base]
+  catapult:
+    l2_point_add_rcb: {CLOCK_OVERHEAD: [10], RESET_CLEARS_ALL_REGS: ['no']}
+    l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: true
+  syn_passes: 3
+  blackbox:
+    l2_point_add_rcb: [l0_int_cmul]

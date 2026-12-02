@@ -1,0 +1,182 @@
+sweep:
+  bitwidth: [254]         # each variant sets its own
+  field: [bn254_base]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: false
+  syn_passes: 3           # the designs used 1, 2, 3 or 5 passes; see README.md
+  blackbox:
+    l1_mod_mul: [l0_int_cmul]
+
+# One variant for each design: the lowest latency or the smallest area
+variants:
+  # bn254_base latency
+  - bitwidth: [254]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.575]
+    base_mul_width: {254: [254]}
+    kar_base_mul_width: {254: [127]}
+    field: [bn254_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bn254_base area
+  - bitwidth: [254]
+    mul_type: [mul_kar]
+    dep_period_ratio: [0.98]
+    dep_io_ratio: [0.3]
+    base_mul_width: {254: [61]}
+    kar_base_mul_width: {254: [61]}
+    field: [bn254_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [15], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bn254_scalar latency
+  - bitwidth: [254]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.6]
+    base_mul_width: {254: [254]}
+    kar_base_mul_width: {254: [127]}
+    field: [bn254_scalar]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no'], ASSIGN_OVERHEAD: [20]}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bn254_scalar area
+  - bitwidth: [254]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.25]
+    base_mul_width: {254: [32]}
+    kar_base_mul_width: {254: [32]}
+    field: [bn254_scalar]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [15], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_381_base latency
+  - bitwidth: [381]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.4]
+    base_mul_width: {381: [95]}
+    kar_base_mul_width: {381: [95]}
+    field: [bls12_381_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_381_base area
+  - bitwidth: [381]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.4]
+    base_mul_width: {381: [48]}
+    kar_base_mul_width: {381: [48]}
+    field: [bls12_381_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [10], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_381_scalar latency
+  - bitwidth: [255]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.52]
+    base_mul_width: {255: [255]}
+    kar_base_mul_width: {255: [127]}
+    field: [bls12_381_scalar]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], ASSIGN_OVERHEAD: [20], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_381_scalar area
+  - bitwidth: [255]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.45]
+    base_mul_width: {255: [32]}
+    kar_base_mul_width: {255: [32]}
+    field: [bls12_381_scalar]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [25], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_377_base latency
+  - bitwidth: [377]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.35]
+    base_mul_width: {377: [95]}
+    kar_base_mul_width: {377: [95]}
+    field: [bls12_377_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_377_base area
+  - bitwidth: [377]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.3]
+    base_mul_width: {377: [47]}
+    kar_base_mul_width: {377: [47]}
+    field: [bls12_377_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [5], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_377_scalar latency
+  - bitwidth: [253]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.55]
+    base_mul_width: {253: [253]}
+    kar_base_mul_width: {253: [126]}
+    field: [bls12_377_scalar]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # bls12_377_scalar area
+  - bitwidth: [253]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.45]
+    base_mul_width: {253: [32]}
+    kar_base_mul_width: {253: [32]}
+    field: [bls12_377_scalar]
+    catapult: {l1_mod_mul: {RESET_CLEARS_ALL_REGS: ['no'], CLOCK_OVERHEAD: [15]}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # pallas_base latency
+  - bitwidth: [255]
+    mul_type: [mul_nor]
+    dep_period_ratio: [0.95]
+    dep_io_ratio: [0.49]
+    base_mul_width: {255: [63]}
+    kar_base_mul_width: {255: [63]}
+    field: [pallas_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # pallas_base area
+  - bitwidth: [255]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.45]
+    base_mul_width: {255: [32]}
+    kar_base_mul_width: {255: [32]}
+    field: [pallas_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [15], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # vesta_base latency
+  - bitwidth: [255]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.65]
+    base_mul_width: {255: [255]}
+    kar_base_mul_width: {255: [255]}
+    field: [vesta_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no'], ASSIGN_OVERHEAD: [20]}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # vesta_base area
+  - bitwidth: [255]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.45]
+    base_mul_width: {255: [61]}
+    kar_base_mul_width: {255: [61]}
+    field: [vesta_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [15], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # ed25519_base latency
+  - bitwidth: [255]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.65]
+    base_mul_width: {255: [255]}
+    kar_base_mul_width: {255: [127]}
+    field: [ed25519_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}
+  # ed25519_base area
+  - bitwidth: [255]
+    mul_type: [mul_kar]
+    dep_period_ratio: [0.95]
+    dep_io_ratio: [0.3]
+    base_mul_width: {255: [61]}
+    kar_base_mul_width: {255: [61]}
+    field: [ed25519_base]
+    catapult: {l1_mod_mul: {CLOCK_OVERHEAD: [25], RESET_CLEARS_ALL_REGS: ['no']}, l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}}

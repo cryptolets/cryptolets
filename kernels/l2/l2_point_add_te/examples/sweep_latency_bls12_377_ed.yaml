@@ -1,0 +1,38 @@
+# Latency design of BLS12-377 ed. l1_mod_mul and l0_int_cmul are the blackboxes, and DC uses 7 passes.
+sweep:
+  bitwidth: [253]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_nor]
+  dep_period_ratio: [0.98]
+  dep_io_ratio: [0.55]
+  base_mul_width:
+    253: [253]
+  kar_base_mul_width:
+    253: [126]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  padd_te_form: [padd_te_add]
+  field: [bls12_377_ed_base]
+  catapult:
+    l2_point_add_te:
+      CLOCK_OVERHEAD: [0]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l1_mod_mul:
+      CLOCK_OVERHEAD: [0]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l0_int_cmul:
+      RESET_CLEARS_ALL_REGS: ['no']
+  deps:
+    l1_mod_mul:
+      io_delay: [0.15]
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: false
+  syn_passes: 7
+  blackbox:
+    l2_point_add_te: [l1_mod_mul, l0_int_cmul]
+    l1_mod_mul: [l0_int_cmul]

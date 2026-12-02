@@ -1,0 +1,35 @@
+# Latency design of BLS12-381. It reuses one packaged l1_mod_mul design (deps.l1_mod_mul.use).
+sweep:
+  bitwidth: [381]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_kar]
+  dep_period_ratio: [0.99]
+  dep_io_ratio: [0.4]
+  base_mul_width: {381: [190]}
+  kar_base_mul_width: {381: [190]}
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  padd_rcb_form: [padd_rcb_alg7]
+  field: [bls12_381_base]
+  deps:
+    l1_mod_mul: {use: ['0aeb868cace100cf']}
+    l1_mod_cmul: {io_delay: [0.7]}
+    l0_int_cmul: {io_delay: [0.55]}
+  catapult:
+    l2_point_add_rcb: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+    l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+    l1_mod_cmul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+    l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: true
+  syn_passes: 3
+  blackbox:
+    l2_point_add_rcb: [l1_mod_mul, l1_mod_cmul]
+    l1_mod_mul: [l0_int_cmul]
+    l1_mod_cmul: [l0_int_cmul]

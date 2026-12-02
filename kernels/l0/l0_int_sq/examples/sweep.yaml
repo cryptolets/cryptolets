@@ -1,0 +1,65 @@
+sweep:
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_kar]
+  bitwidth: [253]   # replaced by each variant
+
+# One variant for each design. The comment above each variant gives the width and goal.
+variants:
+  # 253 latency
+  - bitwidth: [253]
+    base_mul_width: {253: [63]}
+    kar_base_mul_width: {253: [63]}
+    catapult: {l0_int_sq: {CLOCK_OVERHEAD: [-50]}}
+  # 253 area
+  - bitwidth: [253]
+    base_mul_width: {253: [63]}
+    kar_base_mul_width: {253: [63]}
+    catapult: {l0_int_sq: {RESET_CLEARS_ALL_REGS: ["no"], CLOCK_OVERHEAD: [-50]}}
+  # 254 latency
+  - bitwidth: [254]
+    base_mul_width: {254: [63]}
+    kar_base_mul_width: {254: [63]}
+    catapult: {l0_int_sq: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ["no"]}}
+  # 254 area
+  - bitwidth: [254]
+    base_mul_width: {254: [62]}
+    kar_base_mul_width: {254: [62]}
+    catapult: {l0_int_sq: {RESET_CLEARS_ALL_REGS: ["no"]}}
+  # 255 latency
+  - bitwidth: [255]
+    base_mul_width: {255: [63]}
+    kar_base_mul_width: {255: [127]}
+    catapult: {l0_int_sq: {CLOCK_OVERHEAD: [-50]}}
+  # 255 area
+  - bitwidth: [255]
+    base_mul_width: {255: [64]}
+    kar_base_mul_width: {255: [125]}
+    catapult: {}
+  # 377 latency
+  - bitwidth: [377]
+    base_mul_width: {377: [95]}
+    kar_base_mul_width: {377: [189]}
+    catapult: {l0_int_sq: {CLOCK_OVERHEAD: [-50]}}
+  # 377 area
+  - bitwidth: [377]
+    base_mul_width: {377: [95]}
+    kar_base_mul_width: {377: [189]}
+    catapult: {}
+  # 381 latency
+  - bitwidth: [381]
+    base_mul_width: {381: [95]}
+    kar_base_mul_width: {381: [192]}
+    catapult: {l0_int_sq: {RESET_CLEARS_ALL_REGS: ["no"], CLOCK_OVERHEAD: [-50]}}
+  # 381 area
+  - bitwidth: [381]
+    base_mul_width: {381: [95]}
+    kar_base_mul_width: {381: [95]}
+    catapult: {l0_int_sq: {ADVANCED_TIMING_MODEL: [extract]}}
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: false
+  syn_passes: 1   # the designs used 1 to 12 passes; this changes DC area only, not the RTL

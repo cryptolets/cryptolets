@@ -1,0 +1,71 @@
+# Area designs of BLS12-377 ed and BLS12-377 on-te. The other designs need
+# other flags, so each has its own sweep file (see README.md).
+sweep:
+  bitwidth: [253]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+
+variants:
+  # bls12_377_ed_base, area
+  - bitwidth: [253]
+    field: [bls12_377_ed_base]
+    padd_te_form: [padd_te_add]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.25]
+    base_mul_width: {253: [32]}
+    kar_base_mul_width: {253: [32]}
+    catapult:
+      l2_point_add_te:
+        RESET_CLEARS_ALL_REGS: ['no']
+        CLOCK_OVERHEAD: [4]
+      l1_mod_mul:
+        RESET_CLEARS_ALL_REGS: ['no']
+        CLOCK_OVERHEAD: [15]
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+    deps:
+      l1_mod_cmul: {io_delay: [0.15]}
+      l1_mod_mul: {io_delay: [0.18]}
+
+  # bls12_377_on_te_base, area
+  - bitwidth: [377]
+    field: [bls12_377_on_te_base]
+    padd_te_form: [padd_te_cyclone]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.3]
+    base_mul_width: {377: [47]}
+    kar_base_mul_width: {377: [47]}
+    catapult:
+      l2_point_add_te:
+        CLOCK_OVERHEAD: [5]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        CLOCK_OVERHEAD: [5]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+    deps:
+      l1_mod_cmul: {io_delay: [0.15]}
+      l1_mod_mul: {io_delay: [0.2]}
+      l0_int_cmul: {io_delay: [0.4]}
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: false
+  syn_passes: 3
+  blackbox:
+    l2_point_add_te: [l1_mod_mul, l1_mod_cmul]
+    l1_mod_mul: [l0_int_cmul]
+    l1_mod_cmul: [l0_int_cmul]

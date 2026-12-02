@@ -1,0 +1,98 @@
+sweep:
+  mul_type: [mul_kar]
+  mul_output_type: [mul_output_full]
+  bitwidth: [253, 254, 255, 377, 381]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+
+flags:
+  num_test_samples: 100
+  syn_sel: all            # all, pareto, small_fast (smallest and fastest)
+  bb_syn_metrics: false   # blackbox children with their DC area/delay, not Catapult's estimate
+  syn_passes: 1           # the designs used 3 to 10 passes; this does not change the RTL
+
+# One variant for each design: width, Karatsuba base widths and directives
+variants:
+  - bitwidth: [253]
+    base_mul_width:
+      253: [127]
+    kar_base_mul_width:
+      253: [127]
+  - bitwidth: [253]
+    base_mul_width:
+      253: [32]
+    kar_base_mul_width:
+      253: [32]
+    catapult:
+      l0_int_mul:
+        RESET_CLEARS_ALL_REGS: ["no"]
+        CLOCK_OVERHEAD: [5]
+  - bitwidth: [254]
+    base_mul_width:
+      254: [126]
+    kar_base_mul_width:
+      254: [126]
+    catapult:
+      l0_int_mul:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ["no"]
+  - bitwidth: [254]
+    base_mul_width:
+      254: [32]
+    kar_base_mul_width:
+      254: [32]
+    catapult:
+      l0_int_mul:
+        RESET_CLEARS_ALL_REGS: ["no"]
+  - bitwidth: [255]
+    base_mul_width:
+      255: [128]
+    kar_base_mul_width:
+      255: [128]
+    catapult:
+      l0_int_mul:
+        CLOCK_OVERHEAD: [0]
+  - bitwidth: [255]
+    base_mul_width:
+      255: [32]
+    kar_base_mul_width:
+      255: [32]
+    catapult:
+      l0_int_mul:
+        RESET_CLEARS_ALL_REGS: ["no"]
+        COMPGRADE_ADD: [standard]
+        CLOCK_OVERHEAD: [16]
+  - bitwidth: [377]
+    base_mul_width:
+      377: [189]
+    kar_base_mul_width:
+      377: [189]
+    catapult:
+      l0_int_mul:
+        CLOCK_OVERHEAD: [0]
+  - bitwidth: [377]
+    base_mul_width:
+      377: [24]
+    kar_base_mul_width:
+      377: [24]
+    catapult:
+      l0_int_mul:
+        RESET_CLEARS_ALL_REGS: ["no"]
+  - bitwidth: [381]
+    base_mul_width:
+      381: [192]
+    kar_base_mul_width:
+      381: [192]
+    catapult:
+      l0_int_mul:
+        CLOCK_OVERHEAD: [0]
+  - bitwidth: [381]
+    base_mul_width:
+      381: [47]
+    kar_base_mul_width:
+      381: [47]
+    catapult:
+      l0_int_mul:
+        RESET_CLEARS_ALL_REGS: ["no"]
+        CLOCK_OVERHEAD: [22.5]

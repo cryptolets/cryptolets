@@ -1,0 +1,43 @@
+# Area design of ed25519. It uses 2 DC passes.
+sweep:
+  bitwidth: [255]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_kar]
+  dep_period_ratio: [0.95]
+  dep_io_ratio: [0.45]
+  base_mul_width:
+    255: [61]
+  kar_base_mul_width:
+    255: [61]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  padd_te_form: [padd_te_add]
+  field: [ed25519_base]
+  catapult:
+    l2_point_add_te:
+      CLOCK_OVERHEAD: [5]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l1_mod_mul:
+      CLOCK_OVERHEAD: [25]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l1_mod_cmul:
+      CLOCK_OVERHEAD: [25]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l0_int_cmul:
+      RESET_CLEARS_ALL_REGS: ['no']
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: false
+  syn_passes: 2
+  blackbox:
+    l2_point_add_te: [l1_mod_mul, l1_mod_cmul]
+    l1_mod_mul: [l0_int_cmul]
+    l1_mod_cmul: [l0_int_cmul]
+variants:
+- deps:
+    l1_mod_cmul: {io_delay: [0.19]}
+    l1_mod_mul: {period: [1.0], io_delay: [0.4275]}

@@ -1,0 +1,170 @@
+sweep:
+  bitwidth: [254]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  pdbl_form: [pdbl_a0]
+
+# Each variant replaces the keys it names.
+variants:
+  # BN254, lowest latency
+  - bitwidth: [254]
+    mul_type: [mul_nor]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.45]
+    base_mul_width:
+      254: [254]
+    kar_base_mul_width:
+      254: [254]
+    deps:
+      l1_mod_mul:
+        io_delay: [0.85]
+    field: [bn254_base]
+    catapult:
+      l2_point_add_sw:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ['no']
+        SPECULATE: [latency]
+        STAGE_IO_CNS: ['false']
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+  # BN254, smallest area
+  - bitwidth: [254]
+    mul_type: [mul_kar]
+    dep_period_ratio: [0.98]
+    dep_io_ratio: [0.45]
+    deps:
+      l1_mod_mul:
+        io_delay: [0.75]
+    base_mul_width:
+      254: [61]
+    kar_base_mul_width:
+      254: [61]
+    field: [bn254_base]
+    catapult:
+      l2_point_add_sw:
+        CLOCK_OVERHEAD: [2]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [15]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+  # BLS12-381, lowest latency
+  - bitwidth: [381]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.4]
+    base_mul_width:
+      381: [190]
+    kar_base_mul_width:
+      381: [190]
+    field: [bls12_381_base]
+    deps:
+      l1_mod_mul:
+        io_delay: [0.32]
+    catapult:
+      l2_point_add_sw:
+        CLOCK_OVERHEAD: [7]
+        RESET_CLEARS_ALL_REGS: ['no']
+        SPECULATE: [latency]
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+  # BLS12-381, smallest area
+  - bitwidth: [381]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.4]
+    base_mul_width:
+      381: [45]
+    kar_base_mul_width:
+      381: [45]
+    field: [bls12_381_base]
+    deps:
+      l1_mod_mul:
+        io_delay: [0.38]
+    catapult:
+      l2_point_add_sw:
+        CLOCK_OVERHEAD: [4]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [10]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+  # BLS12-377, lowest latency
+  - bitwidth: [377]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.35]
+    base_mul_width:
+      377: [189]
+    kar_base_mul_width:
+      377: [189]
+    field: [bls12_377_base]
+    catapult:
+      l2_point_add_sw:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ['no']
+        SPECULATE: [latency]
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [0]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+    deps:
+      l1_mod_mul:
+        io_delay: [0.4]
+  # BLS12-377, smallest area
+  - bitwidth: [377]
+    mul_type: [mul_kar]
+    dep_period_ratio: [1.0]
+    dep_io_ratio: [0.3]
+    base_mul_width:
+      377: [47]
+    kar_base_mul_width:
+      377: [47]
+    field: [bls12_377_base]
+    catapult:
+      l2_point_add_sw:
+        CLOCK_OVERHEAD: [4]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_mul:
+        CLOCK_OVERHEAD: [15]
+        RESET_CLEARS_ALL_REGS: ['no']
+      l1_mod_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+      l0_int_cmul:
+        RESET_CLEARS_ALL_REGS: ['no']
+    deps:
+      l1_mod_mul:
+        io_delay: [0.33]
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: false
+  syn_passes: 3           # the designs used 2 to 5; flags cannot change per variant
+  blackbox:
+    l2_point_add_sw: [l1_mod_mul, l1_mod_cmul]
+    l1_mod_mul: [l0_int_cmul]
+    l1_mod_cmul: [l0_int_cmul]

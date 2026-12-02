@@ -1,0 +1,59 @@
+# Latency designs of BN254, BLS12-377 and Vesta. Pallas and BLS12-381 need other flags.
+sweep:
+  bitwidth: [254]         # each variant sets its own
+  field: [bn254_base]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_nor]
+  dep_period_ratio: [1.0]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  padd_rcb_form: [padd_rcb_alg7]
+
+variants:
+  # bn254_base
+  - bitwidth: [254]
+    field: [bn254_base]
+    dep_io_ratio: [0.45]
+    base_mul_width: {254: [254]}
+    kar_base_mul_width: {254: [127]}
+    catapult:
+      l2_point_add_rcb: {CLOCK_OVERHEAD: [3], RESET_CLEARS_ALL_REGS: ['no']}
+      l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+      l1_mod_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+      l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+  # bls12_377_base
+  - bitwidth: [377]
+    field: [bls12_377_base]
+    mul_type: [mul_kar]
+    dep_io_ratio: [0.45]
+    base_mul_width: {377: [189]}
+    kar_base_mul_width: {377: [189]}
+    catapult:
+      l2_point_add_rcb: {CLOCK_OVERHEAD: [3], RESET_CLEARS_ALL_REGS: ['no']}
+      l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+      l1_mod_cmul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+      l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+  # vesta_base
+  - bitwidth: [255]
+    field: [vesta_base]
+    dep_io_ratio: [0.68]
+    base_mul_width: {255: [255]}
+    kar_base_mul_width: {255: [255]}
+    catapult:
+      l2_point_add_rcb: {CLOCK_OVERHEAD: [14], RESET_CLEARS_ALL_REGS: ['no']}
+      l1_mod_mul: {CLOCK_OVERHEAD: [0], RESET_CLEARS_ALL_REGS: ['no']}
+      l1_mod_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+      l0_int_cmul: {RESET_CLEARS_ALL_REGS: ['no']}
+
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: true
+  syn_passes: 3
+  blackbox:
+    l2_point_add_rcb: [l0_int_cmul]
+    l1_mod_mul: [l0_int_cmul]
+    l1_mod_cmul: [l0_int_cmul]

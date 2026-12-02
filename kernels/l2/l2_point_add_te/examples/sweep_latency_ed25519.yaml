@@ -1,0 +1,38 @@
+# Latency design of ed25519. Only l0_int_cmul is a blackbox, and the children report their DC metrics (bb_syn_metrics).
+sweep:
+  bitwidth: [255]
+  tech_type: [gf12_highperf]
+  period: [1.0]
+  ii: [1]
+  mul_type: [mul_nor]
+  dep_period_ratio: [1.0]
+  dep_io_ratio: [0.49]
+  base_mul_width:
+    255: [255]
+  kar_base_mul_width:
+    255: [127]
+  q_type: [fixed_q]
+  rc_type: [fixed_rc]
+  mred: [mred_mont]
+  padd_te_form: [padd_te_add]
+  field: [ed25519_base]
+  catapult:
+    l2_point_add_te:
+      CLOCK_OVERHEAD: [3]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l1_mod_mul:
+      CLOCK_OVERHEAD: [0]
+      RESET_CLEARS_ALL_REGS: ['no']
+    l1_mod_cmul:
+      RESET_CLEARS_ALL_REGS: ['no']
+    l0_int_cmul:
+      RESET_CLEARS_ALL_REGS: ['no']
+flags:
+  num_test_samples: 100
+  syn_sel: all
+  bb_syn_metrics: true
+  syn_passes: 3
+  blackbox:
+    l2_point_add_te: [l0_int_cmul]
+    l1_mod_mul: [l0_int_cmul]
+    l1_mod_cmul: [l0_int_cmul]
