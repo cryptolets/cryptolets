@@ -120,8 +120,8 @@ Gaurav Kuwar
 
 ## Citing
 
-Use the citation in [CITATION.md](CITATION.md) for research that uses Tessera.
+TODO
 
 ## License
 
-The project license is undecided.
+TODO
