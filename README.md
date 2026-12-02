@@ -1,4 +1,4 @@
-![Tessera](docs/figures/mosaic.jpg)
+![Tessera](docs/figures/mosaic.png)
 
 # Tessera: A Framework for Cryptographic Hardware Kernels
 
